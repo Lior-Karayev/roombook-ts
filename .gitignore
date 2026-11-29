@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.env
+CLAUDE.local.md
+.claude/settings.local.json
+.qa-data/
+.factory/
+.mcp-data/
+.stryker-tmp/
+reports/
