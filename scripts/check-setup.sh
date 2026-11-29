@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks that this machine is ready for session 2 of the workshop. Changes nothing.
+# Checks that this machine is ready for the workshop. Changes nothing.
 # Run from the repo folder:   bash scripts/check-setup.sh
 fail=0
 ok()  { printf '\033[32m[ OK ]\033[0m %s\n' "$1"; }
@@ -32,5 +32,5 @@ else
   bad 'not in a roombook folder' 'cd into your roombook-py or roombook-ts clone first'
 fi
 
-if [ "$fail" -eq 0 ]; then printf '\nReady for session 2.\n'; exit 0; fi
+if [ "$fail" -eq 0 ]; then printf '\nReady for the workshop.\n'; exit 0; fi
 printf '\n%s problem(s). Fix them, or bring this screen to the install clinic.\n' "$fail"; exit 1

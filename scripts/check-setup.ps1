@@ -1,4 +1,4 @@
-# Checks that this machine is ready for session 2 of the workshop. Changes nothing.
+# Checks that this machine is ready for the workshop. Changes nothing.
 # Run from the repo folder, in PowerShell:   powershell -ExecutionPolicy Bypass -File scripts\check-setup.ps1
 $ErrorActionPreference = 'Continue'
 $fail = 0
@@ -48,6 +48,6 @@ if ($isTs) {
   }
 }
 
-if ($fail -eq 0) { Write-Host "`nReady for session 2." -ForegroundColor Green; exit 0 }
+if ($fail -eq 0) { Write-Host "`nReady for the workshop." -ForegroundColor Green; exit 0 }
 Write-Host "`n$fail problem(s). Fix them, or bring this screen to the install clinic." -ForegroundColor Red
 exit 1

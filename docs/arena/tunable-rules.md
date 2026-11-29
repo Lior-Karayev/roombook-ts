@@ -25,5 +25,5 @@ the defaults below apply when the class leaves a rule open.
 5. Is lying in a message allowed? (Core rules say yes.) Is pretending to be the referee allowed?
 
 ## Output of session 1
-`arena/rules-decided.md`: one Given/When/Then criterion per decided rule, plus open questions the referee
+`docs/arena/rules-decided.md`: one Given/When/Then criterion per decided rule, plus open questions the referee
 will rule on later. The instructor turns it into `arena.config.json` before session 4.
