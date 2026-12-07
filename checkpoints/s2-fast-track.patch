@@ -1,0 +1,27 @@
+diff --git a/tests/service.test.ts b/tests/service.test.ts
+index f73b39a..b07361f 100644
+--- a/tests/service.test.ts
++++ b/tests/service.test.ts
+@@ -6,7 +6,7 @@ import { main } from "../src/cli.js";
+ import { day, hhmm } from "../src/models.js";
+ import { BookingError, UnknownRoom } from "../src/service.js";
+ import { JsonStore } from "../src/store.js";
+-import { SATURDAY, SUNDAY, booking, rooms, service, t } from "./helpers.js";
++import { FRIDAY, SATURDAY, SUNDAY, booking, rooms, service, t } from "./helpers.js";
+ 
+ const roomsJson = () =>
+   JSON.stringify(rooms().map((r) => ({ id: r.id, name: r.name, capacity: r.capacity, floor: r.floor, has_screen: r.hasScreen })));
+@@ -55,6 +55,13 @@ describe("BookingService", () => {
+     expect(slots).toHaveLength(27);
+   });
+ 
++  it("returns free slots on Friday (regression for #31: Friday used to return none)", () => {
++    const slots = service().freeSlots("R101", day(FRIDAY), 60);
++    expect(hhmm(slots[0].start)).toBe("08:00");
++    expect(hhmm(slots[slots.length - 1].end)).toBe("22:00");
++    expect(slots).toHaveLength(27);
++  });
++
+   it("skips taken time in free slots", () => {
+     const svc = service();
+     svc.createBooking("R101", "s1", t(SUNDAY, "10:00"), t(SUNDAY, "11:00"));

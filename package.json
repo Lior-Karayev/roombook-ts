@@ -1,7 +1,7 @@
 {
   "name": "roombook",
   "version": "0.1.0",
-  "description": "הזמנת חדרי לימוד בספריית כנרת — מאגר תרגול לסדנת Claude",
+  "description": "Study-room booking at the Kinneret library: practice repo for the Claude workshop",
   "type": "module",
   "private": true,
   "engines": { "node": ">=20" },

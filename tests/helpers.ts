@@ -9,9 +9,9 @@ export const SATURDAY = "2026-12-05";
 export const t = (d: string, hm: string) => at(`${d}T${hm}`);
 
 export const rooms = (): Room[] => [
-  { id: "R101", name: "חדר 101", capacity: 4, floor: 1, hasScreen: true },
-  { id: "R102", name: "חדר 102", capacity: 2, floor: 1, hasScreen: false },
-  { id: "R201", name: "חדר 201", capacity: 8, floor: 2, hasScreen: true },
+  { id: "R101", name: "Room 101", capacity: 4, floor: 1, hasScreen: true },
+  { id: "R102", name: "Room 102", capacity: 2, floor: 1, hasScreen: false },
+  { id: "R201", name: "Room 201", capacity: 8, floor: 2, hasScreen: true },
 ];
 
 export const service = () => new BookingService(new MemoryStore(rooms()));

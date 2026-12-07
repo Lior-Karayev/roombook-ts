@@ -6,12 +6,12 @@ import { BookingError, BookingService, UnknownRoom } from "./service.js";
 import { JsonStore } from "./store.js";
 
 const MESSAGES: Record<string, string> = {
-  OUTSIDE_HOURS: "מחוץ לשעות הפתיחה של הספרייה",
-  BAD_LENGTH: "אורך הזמנה חייב להיות בין 30 דקות ל-3 שעות",
-  NOT_ON_SLOT: "הזמנה מתחילה ומסתיימת רק בחצאי שעות (‎:00 / ‎:30)",
-  OVERLAP: "החדר כבר תפוס בזמן הזה",
-  DAILY_LIMIT: "אפשר להחזיק עד 2 הזמנות ביום",
-  OVER_CAPACITY: "הקבוצה גדולה מקיבולת החדר",
+  OUTSIDE_HOURS: "outside the library opening hours",
+  BAD_LENGTH: "a booking must be between 30 minutes and 3 hours long",
+  NOT_ON_SLOT: "a booking starts and ends on the half hour (:00 / :30)",
+  OVERLAP: "the room is already booked at this time",
+  DAILY_LIMIT: "at most 2 active bookings per day",
+  OVER_CAPACITY: "the group is larger than the room capacity",
 };
 
 const USAGE = `roombook <rooms|list|free|book|cancel> [options]
@@ -46,7 +46,7 @@ export function main(argv: string[] = process.argv.slice(2), out = console.log, 
   try {
     switch (cmd) {
       case "rooms":
-        for (const r of svc.rooms()) out(`${r.id}\t${r.name}\tקומה ${r.floor}\tעד ${r.capacity}\t${r.hasScreen ? "מסך" : "—"}`);
+        for (const r of svc.rooms()) out(`${r.id}\t${r.name}\tfloor ${r.floor}\tup to ${r.capacity}\t${r.hasScreen ? "screen" : "-"}`);
         break;
       case "list":
         for (const b of svc.listBookings(need("room"), day(need("day"))))
@@ -58,11 +58,11 @@ export function main(argv: string[] = process.argv.slice(2), out = console.log, 
         break;
       case "book": {
         const b = svc.createBooking(need("room"), need("student"), at(need("start")), at(need("end")), Number(v.group));
-        out(`נקבע: ${b.id} · ${b.roomId} · ${dayKey(b.start)} ${hhmm(b.start)}-${hhmm(b.end)}`);
+        out(`Booked: ${b.id} | ${b.roomId} | ${dayKey(b.start)} ${hhmm(b.start)}-${hhmm(b.end)}`);
         break;
       }
       case "cancel":
-        out(svc.cancelBooking(need("id")) ? "בוטל" : "לא נמצאה הזמנה פעילה עם המזהה הזה");
+        out(svc.cancelBooking(need("id")) ? "Cancelled" : "no active booking with this id");
         break;
       default:
         err(USAGE);
@@ -70,11 +70,11 @@ export function main(argv: string[] = process.argv.slice(2), out = console.log, 
     }
   } catch (e) {
     if (e instanceof BookingError) {
-      for (const c of e.codes) err(`שגיאה ${c}: ${MESSAGES[c] ?? c}`);
+      for (const c of e.codes) err(`Error ${c}: ${MESSAGES[c] ?? c}`);
       return 2;
     }
     if (e instanceof UnknownRoom) {
-      err(`חדר לא קיים: ${e.roomId}`);
+      err(`no such room: ${e.roomId}`);
       return 2;
     }
     throw e;

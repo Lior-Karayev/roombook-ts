@@ -1,0 +1,27 @@
+diff --git a/src/rules.ts b/src/rules.ts
+index db92a96..3fce8ae 100644
+--- a/src/rules.ts
++++ b/src/rules.ts
+@@ -24,7 +24,7 @@ export function openingHours(d: Date): { open: number; close: number } | null {
+ 
+ /** True when two time ranges share at least one minute (R3). */
+ export function overlaps(aStart: Date, aEnd: Date, bStart: Date, bEnd: Date): boolean {
+-  return aStart <= bEnd && bStart <= aEnd;
++  return aStart < bEnd && bStart < aEnd;
+ }
+ 
+ const minuteOfDay = (d: Date) => d.getHours() * 60 + d.getMinutes();
+diff --git a/tests/rules.test.ts b/tests/rules.test.ts
+index 18fe8cd..0a534be 100644
+--- a/tests/rules.test.ts
++++ b/tests/rules.test.ts
+@@ -63,3 +63,9 @@ describe("validateBooking", () => {
+     expect(validateBooking(booking({ size: 5 }), r101, [])).toContain("OVER_CAPACITY");
+   });
+ });
++
++describe("issue 001", () => {
++  it("treats back-to-back bookings as non-overlapping (R3)", () => {
++    expect(overlaps(t(SUNDAY, "10:00"), t(SUNDAY, "11:00"), t(SUNDAY, "11:00"), t(SUNDAY, "12:00"))).toBe(false);
++  });
++});
