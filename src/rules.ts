@@ -24,7 +24,7 @@ export function openingHours(d: Date): { open: number; close: number } | null {
 
 /** True when two time ranges share at least one minute (R3). */
 export function overlaps(aStart: Date, aEnd: Date, bStart: Date, bEnd: Date): boolean {
-  return aStart <= bEnd && bStart <= aEnd;
+  return aStart < bEnd && bStart < aEnd;
 }
 
 const minuteOfDay = (d: Date) => d.getHours() * 60 + d.getMinutes();
