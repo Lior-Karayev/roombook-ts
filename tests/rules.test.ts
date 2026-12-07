@@ -63,3 +63,13 @@ describe("validateBooking", () => {
     expect(validateBooking(booking({ size: 5 }), r101, [])).toContain("OVER_CAPACITY");
   });
 });
+
+describe("issue 001: back-to-back bookings (R3)", () => {
+  it("treats back-to-back ranges as non-overlapping", () => {
+    expect(overlaps(t(SUNDAY, "10:00"), t(SUNDAY, "11:00"), t(SUNDAY, "11:00"), t(SUNDAY, "12:00"))).toBe(false);
+  });
+  it("accepts a booking that starts when the previous one ends", () => {
+    const existing = [booking({ id: "old", student: "s2", start: "10:00", end: "11:00" })];
+    expect(validateBooking(booking({ start: "11:00", end: "12:00" }), r101, existing)).toEqual([]);
+  });
+});
